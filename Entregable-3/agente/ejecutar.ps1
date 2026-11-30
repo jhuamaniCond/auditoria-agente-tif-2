@@ -90,11 +90,11 @@ $version = & python -c "import sys; print('%d.%d' % sys.version_info[:2])"
 if ([version]$version -lt [version]"3.10") { Detener "Se necesita Python 3.10 o superior (encontrado $version)." }
 Bien "Python $version"
 
-& python -c "import flask, numpy, faiss, pypdf, requests, langgraph, mcp, psycopg, psycopg_pool, openpyxl, langgraph.checkpoint.postgres" 2>$null
+& python -c "import flask, waitress, numpy, faiss, pypdf, requests, langgraph, mcp, psycopg, psycopg_pool, openpyxl, langgraph.checkpoint.postgres" 2>$null
 if ($LASTEXITCODE -ne 0) {
     Aviso "Faltan dependencias: instalando Entregable-3/requirements.txt (puede tardar unos minutos)..."
     & python -m pip install -r (Join-Path $Entregable "requirements.txt")
-    & python -c "import flask, numpy, faiss, pypdf, requests, langgraph, mcp, psycopg, psycopg_pool, openpyxl, langgraph.checkpoint.postgres" 2>$null
+    & python -c "import flask, waitress, numpy, faiss, pypdf, requests, langgraph, mcp, psycopg, psycopg_pool, openpyxl, langgraph.checkpoint.postgres" 2>$null
     if ($LASTEXITCODE -ne 0) { Detener "No se pudieron instalar las dependencias de Python." }
 }
 Bien "Dependencias instaladas"
@@ -157,6 +157,21 @@ if ([int]$unsa -eq 0) {
     Bien "Datos de la UNSA ya migrados ($n evidencias)"
 }
 Pop-Location
+
+# Entregable 3: aplica siempre la migracion idempotente y sincroniza la lista
+# maestra y sus documentos. Asi una base antigua no arranca con la interfaz a medias.
+Aviso "Sincronizando documentos PIMS del Entregable 3..."
+& docker cp (Join-Path $BD "migracion_documentos_pims.sql") "${Contenedor}:/tmp/migracion_documentos_pims.sql"
+& docker exec $Contenedor psql -U agente -d pims_auditoria -v ON_ERROR_STOP=1 -q -f /tmp/migracion_documentos_pims.sql
+if ($LASTEXITCODE -ne 0) { Detener "No se pudo aplicar migracion_documentos_pims.sql." }
+Push-Location $Entregable
+& python scripts\cargar_documentos_pims.py
+$codigoDocs = $LASTEXITCODE
+Pop-Location
+if ($codigoDocs -ne 0) { Detener "No se pudieron sincronizar los documentos PIMS." }
+$docsPims = Consultar-BD "SELECT count(*) FROM documentos_pims WHERE proyecto='unsa' AND estado='aprobado'"
+if ([int]$docsPims -lt 26) { Detener "La lista maestra no quedo completa: $docsPims de 26 documentos aprobados." }
+Bien "Documentos PIMS completos ($docsPims aprobados)"
 
 # ------------------------------------------------------------------ 4. Ollama y modelos
 if ($SinIA) {
@@ -229,7 +244,7 @@ function Abrir-Navegador {
 }
 
 if ($SoloPreparar) {
-    Paso "Todo listo (-SoloPreparar). Para iniciar la web: python servidor_web.py en $Agente"
+    Paso "Todo listo (-SoloPreparar). Para iniciar la web: python servidor_produccion.py en $Agente"
     exit 0
 }
 
@@ -246,7 +261,7 @@ if (-not $env:AGENTE_CLAVE_HASH -and -not $env:AGENTE_CLAVE -and -not $env:AGENT
     $env:AGENTE_LOGIN = "0"
     Aviso "Login desactivado en local (defina AGENTE_CLAVE o AGENTE_CLAVE_HASH para activarlo)."
 }
-$web =Start-Process -FilePath "python" -ArgumentList "servidor_web.py" -WorkingDirectory $Agente -NoNewWindow -PassThru
+$web = Start-Process -FilePath "python" -ArgumentList "servidor_produccion.py" -WorkingDirectory $Agente -NoNewWindow -PassThru
 try {
     Write-Host "    Arrancando la web (suele tardar menos de un minuto)..." -ForegroundColor Gray
     $lista = Esperar "la web" 600 { (Web-Responde $url) -or $web.HasExited }

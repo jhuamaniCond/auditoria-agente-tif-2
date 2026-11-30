@@ -839,7 +839,15 @@ nucleo.app_e1.app.register_blueprint(bp)
 app = nucleo.app_e1.app
 
 
-if __name__ == "__main__":
+def iniciar_servicios():
+    """Inicia una sola vez los servicios auxiliares de la aplicacion web.
+
+    Se mantiene separado del servidor HTTP para poder usar la misma aplicacion
+    tanto con Flask durante desarrollo como con un servidor WSGI en despliegue.
+    """
+    if getattr(app, "_pims_servicios_iniciados", False):
+        return
+    app._pims_servicios_iniciados = True
     nucleo.preparar_en_segundo_plano()      # la web responde enseguida; los indices se hacen detras
     if ORQUESTADOR_REAL and hasattr(orquestador, "recuperar_huerfanas"):
         for _id in orquestador.recuperar_huerfanas():
@@ -848,4 +856,8 @@ if __name__ == "__main__":
         bandeja.iniciar_automatizacion()
     if not ORQUESTADOR_REAL:
         print("AVISO: orquestador.py no encontrado; se usa un sustituto provisional en memoria")
+
+
+if __name__ == "__main__":
+    iniciar_servicios()
     app.run(host="127.0.0.1", port=int(os.environ.get("PORT", 5000)), debug=False, threaded=True)

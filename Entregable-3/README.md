@@ -1,5 +1,11 @@
 # TIF Auditoría de Sistemas · Entregable 3 · Grupo 6: Agente de Evidencia y Auditoría
 
+## Presentación web
+
+La portada animada del proyecto está preparada para GitHub Pages:
+[AUDITA PIMS — Evidencias y Auditoría](https://jhuamaniCond.github.io/auditoria-agente-tif-2/).
+También puede abrirse localmente desde [`../index.html`](../index.html).
+
 Respuesta a los mensajes del docente:
 
 - **Mensaje 2:** las plantillas ISO/IEC 27001:2013 se **corrigieron y alinearon a ISO/IEC
@@ -193,6 +199,21 @@ python scripts/cargar_documentos_pims.py            # lista maestra + documentos
 cd agente && python servidor_web.py                 # http://127.0.0.1:5000/agente
 python cli_agente.py auditoria --rapido             # o desde la terminal
 ```
+
+Para uso normal en Windows se recomienda el arranque integral, que prepara Docker,
+aplica las migraciones idempotentes, sincroniza los 26 documentos PIMS y levanta
+la web con Waitress (WSGI):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File agente\ejecutar.ps1
+```
+
+En un servidor detrás de un proxy HTTPS, ejecutar `agente/servidor_produccion.py`
+y definir como mínimo `AGENTE_CLAVE_HASH`, `AGENTE_SECRETO`,
+`AGENTE_COOKIE_SEGURA=1` y `AGENTE_DETRAS_DE_PROXY=1`. El proceso escucha solamente
+en `127.0.0.1` por defecto; `AGENTE_HOST` permite cambiarlo, pero el programa rechaza
+publicarse fuera de localhost cuando el login está desactivado. PostgreSQL, pgAdmin
+y Ollama no deben exponerse directamente a Internet.
 
 Regenerar un documento solo tiene sentido si cambia su contenido: entonces hay que subir su
 versión en el script (PR-01, control de cambios); un archivo idéntico no se vuelve a registrar.
