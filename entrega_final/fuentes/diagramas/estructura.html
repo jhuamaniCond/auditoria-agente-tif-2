@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1700px;background:#f7f3ea;font-family:"Segoe UI",Arial,sans-serif;color:#22201c;padding:34px 40px 26px}
+.cab{display:flex;align-items:center;gap:22px;justify-content:center;margin-bottom:6px}
+.cab h1{font-size:44px;font-weight:900;letter-spacing:1px;color:#1f1d1a}
+.cab h1 span{color:#d99a1e}
+.cinta{display:block;width:fit-content;margin:6px auto 4px;background:#f2b632;color:#2a2418;font-weight:800;font-size:22px;letter-spacing:1.5px;padding:7px 26px;border-radius:9px}
+.sub{text-align:center;font-size:16px;color:#5c564b;margin-bottom:12px}
+.ley{display:flex;justify-content:center;gap:30px;font-size:15px;margin-bottom:18px}
+.ley span{display:flex;gap:8px;align-items:center}
+.sw{width:26px;height:16px;border-radius:4px}
+.grid{display:grid;grid-template-columns:690px 1fr;gap:26px}
+.tree{font-size:17px;line-height:1}
+.row{display:flex;align-items:center;height:33px;white-space:nowrap}
+.ind{display:inline-block}
+.ic{width:22px;height:22px;margin-right:9px;flex:0 0 22px;border-radius:3px}
+.dir{background:#f2b632;clip-path:polygon(0 18%,40% 18%,50% 30%,100% 30%,100% 100%,0 100%)}
+.fil{background:#2b2620;clip-path:polygon(0 0,70% 0,100% 28%,100% 100%,0 100%);transform:scale(.8,.95)}
+.nm{font-weight:650}
+.nm.d{font-weight:750}
+.c{font-size:13px;color:#7a7266;margin-left:8px;font-weight:400}
+.g6 .nm{color:#8b1e3f}
+.g6 .hl{background:#fbe3ea;border:2px solid #8b1e3f;border-radius:7px;padding:3px 8px;display:flex;align-items:center}
+.tag{background:#8b1e3f;color:#fff;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:9px;margin-left:8px;letter-spacing:.4px}
+.real{font-family:Consolas,monospace;font-size:11.5px;color:#8b1e3f;margin-left:8px;opacity:.9}
+.cards{display:flex;flex-direction:column;gap:11px}
+.card{background:#fffdf8;border-radius:12px;box-shadow:0 2px 8px rgba(80,60,20,.10);display:grid;grid-template-columns:56px 1fr;gap:14px;padding:11px 14px;align-items:start}
+.card .ico{width:56px;height:56px;background:#f2b632;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;color:#2a2418}
+.card h3{font-size:17px;margin-bottom:3px}
+.card ul{list-style:none;font-size:13.4px;line-height:1.38;color:#3d382f}
+.card li::before{content:"• ";color:#d99a1e;font-weight:900}
+.card.g6{background:#fdf1f4;border:2.5px solid #8b1e3f}
+.card.g6 .ico{background:#8b1e3f;color:#fff}
+.card.g6 h3{color:#8b1e3f}
+.card.g6 li::before{color:#8b1e3f}
+code{font-family:Consolas,monospace;font-size:12.4px;background:#f1ebdd;padding:0 3px;border-radius:3px}
+.card.g6 code{background:#f7dbe3}
+.pie{display:flex;justify-content:space-between;align-items:center;border-top:2px solid #f2b632;margin-top:18px;padding-top:10px;font-size:13px;color:#6a6255}
+.pie b{color:#1f1d1a;letter-spacing:2px}
+</style></head><body>
+<div class="cab"><h1>SISTEMA MULTIAGENTE <span>PIMS</span></h1></div>
+<span class="cinta">ESTRUCTURA DE PROYECTO (CLAUDE CODE)</span>
+<p class="sub">Repositorio común del MAS ISO/IEC 27701:2025 de la UNSA · resaltado en guinda lo que aporta el <b>Grupo 6 – Agente de Evidencia y Auditoría (Agente 4)</b>, con su ruta real en nuestro repositorio</p>
+<div class="ley"><span><i class="sw" style="background:#fbe3ea;border:2px solid #8b1e3f"></i>Parte del Grupo 6</span><span><i class="sw" style="background:#f2b632"></i>Común a todos los grupos / de otros grupos</span><span style="font-family:Consolas;font-size:13px;color:#8b1e3f">← ruta real en el repo del G6</span></div>
+
+<div class="grid">
+<div class="tree">
+<!-- cada fila: indentación con spans -->
+<div class="row"><i class="ic dir"></i><span class="nm d">pims-mas-unsa/</span><span class="c">(raíz del MAS)</span></div>
+<div class="row"><span class="ind" style="width:30px"></span><i class="ic fil"></i><span class="nm">CLAUDE.md</span><span class="c">visión, stack y comandos del MAS</span></div>
+<div class="row"><span class="ind" style="width:30px"></span><i class="ic fil"></i><span class="nm">CLAUDE.local.md</span><span class="c">overrides locales (no se versiona)</span></div>
+<div class="row"><span class="ind" style="width:30px"></span><i class="ic fil"></i><span class="nm">AGENTS.md</span><span class="c">los 8 agentes, contratos A2A</span></div>
+<div class="row g6"><span class="ind" style="width:30px"></span><span class="hl"><i class="ic fil" style="background:#8b1e3f"></i><span class="nm">.mcp.json</span><span class="tag">G6</span><span class="real">← agente/mcp_config_ejemplo.json</span></span></div>
+<div class="row"><span class="ind" style="width:30px"></span><i class="ic dir"></i><span class="nm d">.claude/</span></div>
+<div class="row"><span class="ind" style="width:62px"></span><i class="ic fil"></i><span class="nm">settings.json</span><span class="c">permisos, hooks, modelo</span></div>
+<div class="row"><span class="ind" style="width:62px"></span><i class="ic fil"></i><span class="nm">settings.local.json</span></div>
+<div class="row"><span class="ind" style="width:62px"></span><i class="ic dir"></i><span class="nm d">rules/</span></div>
+<div class="row"><span class="ind" style="width:94px"></span><i class="ic fil"></i><span class="nm">privacidad-pii.md</span><span class="c">común</span></div>
+<div class="row g6"><span class="ind" style="width:94px"></span><span class="hl"><i class="ic fil" style="background:#8b1e3f"></i><span class="nm">evidencia-y-hallazgos.md</span><span class="tag">G6</span><span class="real">← E1/03-asistente/instrucciones_sistema.md</span></span></div>
+<div class="row"><span class="ind" style="width:62px"></span><i class="ic dir"></i><span class="nm d">skills/</span></div>
+<div class="row g6"><span class="ind" style="width:94px"></span><span class="hl"><i class="ic dir" style="background:#8b1e3f"></i><span class="nm d">evidencia-auditoria-pims/</span><span class="tag">G6</span><span class="real">← Entregable-1/02-skill/…</span></span></div>
+<div class="row g6"><span class="ind" style="width:126px"></span><i class="ic fil" style="background:#8b1e3f"></i><span class="nm">SKILL.md</span><span class="c">frontmatter + pasos</span></div>
+<div class="row g6"><span class="ind" style="width:126px"></span><i class="ic fil" style="background:#8b1e3f"></i><span class="nm">scripts/evidencia.py</span><span class="c">hash, cobertura, hallazgos</span></div>
+<div class="row g6"><span class="ind" style="width:126px"></span><i class="ic fil" style="background:#8b1e3f"></i><span class="nm">references/controles_27701.json</span></div>
+<div class="row g6"><span class="ind" style="width:126px"></span><i class="ic fil" style="background:#8b1e3f"></i><span class="nm">assets/plantilla_hallazgo.md</span></div>
+<div class="row"><span class="ind" style="width:94px"></span><i class="ic dir"></i><span class="nm">ropa/ · riesgos-dpia/ · derechos-titulares/ · incidentes/ …</span></div>
+<div class="row"><span class="ind" style="width:62px"></span><i class="ic dir"></i><span class="nm d">agents/</span></div>
+<div class="row g6"><span class="ind" style="width:94px"></span><span class="hl"><i class="ic fil" style="background:#8b1e3f"></i><span class="nm">agente-evidencia-auditoria.md</span><span class="tag">G6</span><span class="real">← E2/01-diseno-agente/</span></span></div>
+<div class="row"><span class="ind" style="width:94px"></span><i class="ic fil"></i><span class="nm">agente-ropa.md · agente-riesgos-dpia.md · …</span></div>
+<div class="row"><span class="ind" style="width:62px"></span><i class="ic dir"></i><span class="nm d">hooks/</span></div>
+<div class="row"><span class="ind" style="width:94px"></span><i class="ic fil"></i><span class="nm">validar-bash.sh · bloquear-pii.sh</span><span class="c">comunes</span></div>
+<div class="row"><span class="ind" style="width:62px"></span><i class="ic dir"></i><span class="nm d">worktrees/</span><span class="c">(en .gitignore)</span></div>
+<div class="row"><span class="ind" style="width:30px"></span><i class="ic dir"></i><span class="nm d">agentes/</span><span class="c">código de cada agente</span></div>
+<div class="row g6"><span class="ind" style="width:62px"></span><span class="hl"><i class="ic dir" style="background:#8b1e3f"></i><span class="nm d">evidencia-auditoria/</span><span class="tag">G6</span><span class="real">← Entregable-3/agente/</span></span></div>
+<div class="row g6"><span class="ind" style="width:94px"></span><i class="ic fil" style="background:#8b1e3f"></i><span class="nm">orquestador.py · nucleo.py · herramientas.py</span></div>
+<div class="row g6"><span class="ind" style="width:94px"></span><i class="ic fil" style="background:#8b1e3f"></i><span class="nm">servidor_mcp.py · servidor_web.py · documentos_pims.py</span></div>
+<div class="row g6"><span class="ind" style="width:94px"></span><i class="ic dir" style="background:#8b1e3f"></i><span class="nm">web/ · pruebas/ (26 tests, CP-01…CP-17)</span></div>
+<div class="row"><span class="ind" style="width:62px"></span><i class="ic dir"></i><span class="nm">ropa/ · riesgos-dpia/ · incidentes/ · …</span><span class="c">otros grupos</span></div>
+<div class="row"><span class="ind" style="width:30px"></span><i class="ic dir"></i><span class="nm d">comun/</span><span class="c">coordinacion.py (bus A2A) · llm_local.py · rag.py</span></div>
+<div class="row"><span class="ind" style="width:30px"></span><i class="ic dir"></i><span class="nm d">BD/</span><span class="c">schema.sql · docker-compose.yml (PostgreSQL 16)</span></div>
+<div class="row g6"><span class="ind" style="width:62px"></span><span class="hl"><i class="ic fil" style="background:#8b1e3f"></i><span class="nm">migracion_documentos_pims.sql</span><span class="tag">G6</span><span class="real">← BD/</span></span></div>
+<div class="row"><span class="ind" style="width:30px"></span><i class="ic dir"></i><span class="nm d">documentos-pims/</span><span class="c">lista maestra PIMS-RG-01 (26 documentos)</span></div>
+<div class="row g6"><span class="ind" style="width:62px"></span><span class="hl"><i class="ic dir" style="background:#8b1e3f"></i><span class="nm">grupo-6/ · registros/</span><span class="tag">G6</span><span class="real">← E3/documentos-pims/generados</span></span></div>
+<div class="row"><span class="ind" style="width:62px"></span><i class="ic dir"></i><span class="nm">grupo-1/ … grupo-8/</span><span class="c">otros equipos</span></div>
+<div class="row"><span class="ind" style="width:30px"></span><i class="ic dir"></i><span class="nm d">despliegue/</span><span class="c">Caddyfile · agente-pims.service (OCI)</span></div>
+</div>
+
+<div class="cards">
+  <div class="card"><div class="ico">≡</div><div><h3>CLAUDE.md · AGENTS.md</h3><ul><li>Se cargan al abrir la sesión: visión del PIMS, stack y comandos.</li><li>AGENTS.md describe los 8 agentes y los eventos A2A (<code>incidente.detectado</code>, <code>evidencia.nueva</code>, <code>auditoria.solicitada</code>).</li></ul></div></div>
+  <div class="card g6"><div class="ico">⛓</div><div><h3>.mcp.json · servidor <code>evidencias-pims</code></h3><ul><li>Registra el servidor MCP del Agente 4 (stdio o HTTP <code>:8765/mcp</code>).</li><li>11 tools, 3 resources y el prompt <code>auditoria_interna</code>; cada llamada queda en la bitácora MCP encadenada.</li></ul></div></div>
+  <div class="card"><div class="ico">⚙</div><div><h3>settings.json · hooks/</h3><ul><li>Permisos y herramientas permitidas; hooks que validan comandos y bloquean PII.</li><li>Comunes a todos los agentes del MAS.</li></ul></div></div>
+  <div class="card g6"><div class="ico">§</div><div><h3>rules/evidencia-y-hallazgos.md</h3><ul><li>Reglas del asistente AUDITA-PIMS: no inventar evidencia, citar EV-xxxx y la cláusula, no reproducir PII, todo hallazgo pasa por el auditor.</li></ul></div></div>
+  <div class="card g6"><div class="ico">⚡</div><div><h3>skills/evidencia-auditoria-pims/</h3><ul><li>Skill del Entregable 1: se activa al pedir registrar evidencia, verificar integridad o preparar la auditoría (cl. 9.2).</li><li><code>evidencia.py</code> hace el cálculo (SHA-256, cobertura); el modelo solo juzga y redacta.</li></ul></div></div>
+  <div class="card g6"><div class="ico">◉</div><div><h3>agents/agente-evidencia-auditoria.md</h3><ul><li>Identidad, objetivo SMART, datos y herramientas del Agente 4 (ficha de diseño del Entregable 2).</li><li>Cubre 7.5, 9.1, 9.2, 10.1–10.2 y A.3.14.</li></ul></div></div>
+  <div class="card g6"><div class="ico">&lt;/&gt;</div><div><h3>agentes/evidencia-auditoria/</h3><ul><li>Grafo LangGraph <code>auditoria_interna</code> con puerta humana, API Flask, panel web y pruebas.</li><li>Datos en PostgreSQL: <code>evidencias</code>, <code>cadena_custodia</code>, <code>auditorias</code>, <code>hallazgos</code>, <code>documentos_pims</code>, <code>lista_maestra_pims</code>.</li></ul></div></div>
+  <div class="card"><div class="ico">⛁</div><div><h3>comun/ · BD/ · despliegue/</h3><ul><li>Bus de eventos A2A, gateway al LLM local (Ollama) y RAG con FAISS, que usan todos los agentes.</li><li>PostgreSQL 16 en Docker: catálogo de la norma (<code>requisitos</code>, <code>expedientes</code>), <code>documentos</code> y <code>eventos_agentes</code>; el G6 agrega <code>migracion_documentos_pims.sql</code>.</li><li>Despliegue en Oracle Cloud con Caddy (HTTPS) y systemd.</li></ul></div></div>
+  <div class="card g6"><div class="ico">▤</div><div><h3>documentos-pims/grupo-6/ · registros/</h3><ul><li>PR-01, RG-01, RG-05, PR-02, FO-01, PR-03, PR-04, IN-02, IN-03 (.docx y .pdf).</li><li>Registros que emite el agente: PIMS-FO-01 lleno, informes de auditoría, Excel GESTITEL.</li></ul></div></div>
+</div>
+</div>
+<div class="pie"><b>GRUPO 6 · AGENTE 4</b><span>Las rutas «←» son los archivos reales del repositorio del Grupo 6 que ocupan ese lugar en el proyecto común · TIF Auditoría de Sistemas 2026-B</span></div>
+</body></html>

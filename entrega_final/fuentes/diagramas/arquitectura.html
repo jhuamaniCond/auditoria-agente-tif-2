@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:2000px;background:#fff;font-family:"Segoe UI",Arial,sans-serif;color:#1d2433;padding:26px 28px 22px}
+h1{text-align:center;font-size:34px;font-weight:800;letter-spacing:.5px;color:#14213d}
+.sub{text-align:center;font-size:17px;color:#475066;margin:4px 0 14px}
+.leyenda{display:flex;justify-content:center;gap:28px;font-size:15px;margin-bottom:14px;color:#333}
+.leyenda span{display:flex;align-items:center;gap:8px}
+.sw{width:30px;height:18px;border-radius:4px;display:inline-block}
+.capa{display:grid;grid-template-columns:250px 1fr;margin-bottom:12px;border:2px solid #9fb3cc;border-radius:12px;overflow:hidden;background:#eef3f9}
+.capa.v{background:#eef6ef;border-color:#a8c7ac}
+.capa.t{background:#e6eef8;border-color:#7d9cc4}
+.tag{background:#1f3a5f;color:#fff;padding:14px 16px;display:flex;gap:12px;align-items:center}
+.tag b{font-size:30px;font-weight:800;opacity:.85}
+.tag div{font-size:17px;font-weight:700;line-height:1.2;text-transform:uppercase}
+.tag small{display:block;font-size:12.5px;font-weight:400;text-transform:none;opacity:.85;margin-top:4px}
+.cont{padding:12px 14px;display:flex;gap:12px;align-items:stretch}
+.box{background:#fff;border:1.6px solid #8aa0bd;border-radius:9px;padding:9px 11px;font-size:14px;line-height:1.32;flex:1;position:relative}
+.box h3{font-size:15.5px;margin-bottom:3px;color:#14213d}
+.box .tec{font-family:Consolas,"Courier New",monospace;font-size:12.6px;color:#2b4a74}
+.box ul{padding-left:16px}
+.g6{background:#fbecef;border:3px solid #8b1e3f;box-shadow:0 0 0 3px #f3c5d1}
+.g6 h3{color:#8b1e3f}
+.g6 .tec{color:#6d1631}
+.badge{position:absolute;top:-11px;right:10px;background:#8b1e3f;color:#fff;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:10px;letter-spacing:.4px}
+.flecha{display:flex;align-items:center;justify-content:center;color:#1f3a5f;font-size:22px;font-weight:700;flex:0 0 26px}
+.agentes{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;width:100%}
+.ag{background:#fff;border:1.6px solid #8aa0bd;border-radius:9px;padding:8px 9px;font-size:12.6px;line-height:1.28}
+.ag h4{font-size:13.6px;color:#14213d;margin-bottom:3px}
+.ag .docs{font-family:Consolas,monospace;font-size:11.2px;color:#465a78;margin-top:3px}
+.ag.g6{grid-column:span 2}
+.grafo{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px;align-items:center}
+.n{font-family:Consolas,monospace;font-size:11.4px;background:#fff;border:1px solid #b5506f;border-radius:5px;padding:1px 5px;color:#6d1631}
+.n.h{background:#8b1e3f;color:#fff;border-color:#8b1e3f;font-weight:700}
+.ar{font-size:11px;color:#8b1e3f}
+.pie{display:flex;gap:12px;margin-top:2px}
+.pie .box{background:#f6f7f9;border-style:dashed}
+.trans{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;width:100%}
+.nota{font-size:12.5px;color:#5a6274;text-align:right;margin-top:8px}
+</style></head><body>
+<h1>ARQUITECTURA TÉCNICA: SISTEMA MULTIAGENTE PARA PIMS ISO/IEC 27701:2025 · UNSA</h1>
+<p class="sub">Vista técnica (componentes, tecnologías, protocolos y datos) · común a todos los grupos · resaltado lo que implementa el <b>Grupo 6 – Agente de Evidencia y Auditoría (Agente 4)</b></p>
+<div class="leyenda">
+  <span><i class="sw" style="background:#fbecef;border:3px solid #8b1e3f"></i>Componente del Grupo 6</span>
+  <span><i class="sw" style="background:#fff;border:1.6px solid #8aa0bd"></i>Componente común del MAS / de otros grupos</span>
+  <span><i class="sw" style="background:#f6f7f9;border:1.6px dashed #8aa0bd"></i>Infraestructura de despliegue</span>
+</div>
+
+<!-- 1 -->
+<div class="capa">
+  <div class="tag"><b>1</b><div>Interacción y supervisión humana (HITL)<small>Navegador · CLI · host MCP</small></div></div>
+  <div class="cont">
+    <div class="box"><h3>DPO / Oficial de Datos Personales</h3>Aprueba o rechaza el informe de incidente (puerta <span class="tec">aprobacion_dpo</span>). Valida DPIA del Agente de Riesgos.</div>
+    <div class="box g6"><span class="badge">GRUPO 6</span><h3>Panel web AUDITA-PIMS (Auditor interno)</h3>
+      <span class="tec">HTML5 + CSS + JavaScript (fetch, NDJSON)</span><br>Auditorías, Documentos PIMS, Expediente, Cobertura, Grafo, Bitácoras · chat con la IA · decisión del auditor (aprobar / rechazar)<br><span class="tec">https://auditoria-agente.duckdns.org</span></div>
+    <div class="box g6"><span class="badge">GRUPO 6</span><h3>CLI y host MCP</h3><span class="tec">cli_agente.py auditoria --rapido</span><br>Claude Desktop / Claude Code vía <span class="tec">.mcp.json</span> (stdio) o HTTP <span class="tec">:8765/mcp</span></div>
+    <div class="box"><h3>Titular de datos</h3>Solicitudes ARCO (<span class="tec">odp@unsa.edu.pe</span>) → Agente DSR</div>
+    <div class="box"><h3>Plataforma GESTITEL del docente</h3><span class="tec">unsa.27k.pe</span> · importa los <span class="tec">.xlsx</span> de auditorías y documentos que exporta el agente</div>
+  </div>
+</div>
+
+<!-- 2 -->
+<div class="capa v">
+  <div class="tag"><b>2</b><div>Orquestación multiagente<small>API · flujos con estado · eventos A2A</small></div></div>
+  <div class="cont">
+    <div class="box g6"><span class="badge">GRUPO 6</span><h3>Servidor web / API REST</h3><span class="tec">Flask 3 + Waitress (WSGI)</span><br><span class="tec">servidor_web.py · servidor_produccion.py</span><br>Rutas <span class="tec">/api/agente/*</span> (ejecuciones, aprobar, expediente, cobertura, documentos-pims, chat, gestitel/exportar)</div>
+    <div class="box"><h3>Orquestador (Supervisor)</h3><span class="tec">LangGraph StateGraph</span> · flujos <span class="tec">auditoria_interna</span>, <span class="tec">bandeja</span> (G6) e <span class="tec">incidente</span> (con Agente 6)<br>Pausa en puertas humanas con <span class="tec">interrupt</span> · estado en <span class="tec">PostgresSaver</span> (pausar / reanudar)</div>
+    <div class="box"><h3>Bus de eventos A2A</h3><span class="tec">coordinacion.py · publicar / suscribir</span><br>Eventos <span class="tec">incidente.detectado</span>, <span class="tec">evidencia.registrada</span>, <span class="tec">aprobacion.requerida</span>, <span class="tec">auditoria.*</span><br>Persistidos en tabla <span class="tec">eventos_agentes</span></div>
+    <div class="box"><h3>Motor de políticas</h3>Reglas de control documental PIMS-PR-01, mínimo privilegio de tools, umbrales de vigencia de evidencia · las decisiones quedan en <span class="tec">decisiones_humanas</span></div>
+  </div>
+</div>
+
+<!-- 3 -->
+<div class="capa">
+  <div class="tag"><b>3</b><div>Agentes especializados ISO/IEC 27701:2025<small>Un agente por grupo · documentos de la lista maestra PIMS-RG-01</small></div></div>
+  <div class="cont">
+    <div class="agentes">
+      <div class="ag"><h4>Ag. 1 · Descubrimiento y ciclo de vida PII (RoPA)</h4>4.3, A.1.2, A.1.4<div class="docs">PIMS-RG-02 · PR-09</div></div>
+      <div class="ag"><h4>Ag. 2 · Riesgos y DPIA</h4>6.1, 8.2, 8.3<div class="docs">PIMS-MT-01 · IN-01 + .xlsx</div></div>
+      <div class="ag"><h4>Ag. 3 · Políticas, SoA y controles</h4>5.2, 6.1.3, A.3<div class="docs">POL-01 · RG-03 · PL-01 · PR-08</div></div>
+      <div class="ag g6" style="background:#fbecef;border:3px solid #8b1e3f;position:relative"><span class="badge">GRUPO 6 · AGENTE 4</span>
+        <h4 style="color:#8b1e3f">Agente de Evidencia y Auditoría</h4>7.5, 9.1, 9.2, 10.1–10.2, A.3.14 · grafo <span class="tec" style="font-family:Consolas;font-size:11.4px">auditoria_interna</span>:
+        <div class="grafo"><span class="n">planificar</span><span class="ar">→</span><span class="n">verificar_integridad</span><span class="ar">→</span><span class="n">matriz_cobertura</span><span class="ar">→</span><span class="n">control_documental</span><span class="ar">→</span><span class="n">evaluar_pertinencia</span><span class="ar">→</span><span class="n">priorizar</span><span class="ar">→</span><span class="n">redactar_hallazgos</span><span class="ar">→</span><span class="n h">⏸ aprobacion_auditor</span><span class="ar">→</span><span class="n">generar_informe</span><span class="ar">→</span><span class="n">plan_accion + PIMS-FO-01</span></div>
+        <div class="docs" style="color:#6d1631">PR-01 · RG-01 · RG-05 · PR-02 · FO-01 · PR-03 · PR-04 · IN-02 · IN-03</div></div>
+      <div class="ag"><h4>Ag. 5 · Derechos de los titulares (DSR)</h4>A.1.3<div class="docs">PIMS-PR-05 · PR-07</div></div>
+      <div class="ag"><h4>Ag. 6 · Respuesta a incidentes</h4>A.3.11, A.3.12<div class="docs">PIMS-PR-06</div></div>
+      <div class="ag"><h4>Ag. 7 · Terceros y encargados</h4>A.1.5, A.3.10<div class="docs">PIMS-RG-04</div></div>
+    </div>
+  </div>
+</div>
+<div class="capa" style="margin-top:-8px;border-top:none;border-radius:0 0 12px 12px">
+  <div class="tag" style="padding:6px 16px"><div><small>Agente 8 y Alta dirección</small></div></div>
+  <div class="cont" style="padding:8px 14px">
+    <div class="box" style="flex:1"><h3 style="font-size:14px;display:inline">Ag. 8 · Capacitación y competencias</h3> — 7.2, 7.3, A.3.17 · <span class="tec">PIMS-PL-02 · RG-06</span></div>
+    <div class="box" style="flex:1"><h3 style="font-size:14px;display:inline">Alta dirección – CGTD</h3> — 4, 5.1, 6.2, 9.3 · <span class="tec">PIMS-MA-01 · PL-03 · AC-01</span></div>
+  </div>
+</div>
+
+<!-- 4 -->
+<div class="capa v">
+  <div class="tag"><b>4</b><div>Conocimiento, memoria y modelos (IA)<small>Todo local: sin enviar datos a terceros</small></div></div>
+  <div class="cont">
+    <div class="box"><h3>Gateway de modelos (LLM local)</h3><span class="tec">Ollama :11434 · llm_local.py</span><br>Chat: <span class="tec">qwen2.5:7b</span> / <span class="tec">qwen2.5:3b</span><br>Embeddings: <span class="tec">nomic-embed-text</span></div>
+    <div class="box"><h3>Base de conocimiento normativo (RAG)</h3><span class="tec">FAISS (faiss-cpu) · rag.py</span><br>Texto ISO/IEC 27701:2025, glosario PIMS, Ley 29733 y D.S. 016-2024-JUS · <span class="tec">indice_conocimiento.faiss</span></div>
+    <div class="box g6"><span class="badge">GRUPO 6</span><h3>RAG del expediente y skill</h3><span class="tec">indice_evidencias.faiss</span> por proyecto + texto de documentos en <span class="tec">documento_paginas</span><br>Skill <span class="tec">evidencia-auditoria-pims</span> (SKILL.md, <span class="tec">evidencia.py</span>, <span class="tec">controles_27701.json</span>) · asistente AUDITA-PIMS · grafo de conocimiento</div>
+    <div class="box"><h3>Memoria de agentes</h3>Corto plazo: <span class="tec">checkpoints PostgresSaver</span>, historial del chat (navegador)<br>Largo plazo: PostgreSQL (expediente, auditorías, decisiones)</div>
+  </div>
+</div>
+
+<!-- 5 -->
+<div class="capa">
+  <div class="tag"><b>5</b><div>Integración, herramientas y datos<small>MCP · PostgreSQL · conectores</small></div></div>
+  <div class="cont">
+    <div class="box g6"><span class="badge">GRUPO 6</span><h3>Servidor MCP <span class="tec">evidencias-pims</span></h3><span class="tec">mcp (FastMCP) · stdio / streamable HTTP</span><br>11 tools: <span class="tec">estado_expediente, registrar_evidencia, verificar_integridad, matriz_cobertura, generar_informe_auditoria, buscar_evidencia, clasificar_evidencia, evaluar_pertinencia, redactar_hallazgo, preguntar_asistente, listar_proyectos</span> · 3 resources <span class="tec">pims://catalogo</span>, <span class="tec">norma://control/{ref}</span> · prompt <span class="tec">auditoria_interna</span></div>
+    <div class="box g6"><span class="badge">GRUPO 6</span><h3>PostgreSQL 16.4 <span class="tec">pims_auditoria</span> (Docker)</h3><span class="tec">psycopg 3 + psycopg-pool</span> · pgAdmin 4<br>Tablas G6: <span class="tec">evidencias, cadena_custodia, evidencia_requisito, auditorias, hallazgos, acciones, documentos_pims, lista_maestra_pims, bitacora_mcp</span><br>Comunes: <span class="tec">requisitos, expedientes, proyectos, documentos, documento_paginas, eventos_agentes</span></div>
+    <div class="box"><h3>Conectores</h3><span class="tec">openpyxl</span> → Excel GESTITEL · <span class="tec">python-docx</span> → PIMS-FO-01 y documentos PIMS · <span class="tec">pypdf</span> + OCR de Windows → 51 documentos públicos UNSA (<span class="tec">docs-unsa/</span>)</div>
+  </div>
+</div>
+
+<!-- 6 -->
+<div class="capa t">
+  <div class="tag"><b>6</b><div>Transversal: privacidad por diseño, seguridad y observabilidad</div></div>
+  <div class="cont"><div class="trans">
+    <div class="box"><h3>Guardrails de privacidad</h3>El agente no reproduce PII de las evidencias; ignora instrucciones incrustadas en documentos; mínimo privilegio MCP (<span class="tec">decidir_pertinencia</span> no se expone: solo decide el humano); informe sale PRELIMINAR hasta la aprobación.</div>
+    <div class="box"><h3>Control de acceso</h3>Login con hash de contraseña y sesión firmada (<span class="tec">autenticacion.py</span>), cookie segura, Caddy HTTPS + HSTS; la app escucha solo en <span class="tec">127.0.0.1</span>; PostgreSQL, pgAdmin y Ollama no se exponen a Internet.</div>
+    <div class="box g6"><span class="badge">GRUPO 6</span><h3>Observabilidad y trazabilidad</h3>Hash <span class="tec">SHA-256</span> por evidencia y <span class="tec">cadena_custodia</span> encadenada; <span class="tec">bitacora_mcp</span> con hash de la línea anterior; <span class="tec">decisiones_humanas</span>; KPI de cobertura e integridad en el panel; logs de Caddy.</div>
+  </div></div>
+</div>
+
+<div class="pie">
+  <div class="box"><h3>Despliegue</h3>Oracle Cloud (Always Free) · VM ARM A1 2 OCPU / 12 GB · Ubuntu 24.04 · <span class="tec">systemd agente-pims.service</span> · <span class="tec">docker compose</span> (PostgreSQL + pgAdmin) · Caddy (TLS automático) · Ollama</div>
+  <div class="box"><h3>Local (desarrollo)</h3>Windows 11 · <span class="tec">ejecutar.ps1</span> arranca Docker, migraciones, carga de los 26 documentos PIMS, Ollama y la web en <span class="tec">http://127.0.0.1:5000/agente</span></div>
+</div>
+<p class="nota">Fuente: código del repositorio (Entregable-3/agente, BD/schema.sql, VPS/) · Grupo 6 · TIF Auditoría de Sistemas 2026-B</p>
+</body></html>
