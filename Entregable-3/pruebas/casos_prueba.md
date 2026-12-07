@@ -1,12 +1,12 @@
 # Casos de prueba — Agente de Evidencia y Auditoría (Entregable 3)
 
 Casos funcionales del proyecto agéntico. CP-01 a CP-12 vienen del Entregable 2 y siguen
-vigentes; CP-13 a CP-17 cubren los documentos PIMS y la lista maestra del Entregable 3. Las pruebas automáticas de esta
+vigentes; CP-13 a CP-17 cubren los documentos PIMS y la lista maestra del Entregable 3, y CP-18 a CP-20 el chat con la IA. Las pruebas automáticas de esta
 carpeta se ejecutan con:
 
 ```bash
 cd Entregable-3/agente
-python -m unittest discover -s ../pruebas      # 26 pruebas; necesita PostgreSQL (BD/)
+python -m unittest discover -s ../pruebas      # 40 pruebas; necesita PostgreSQL (BD/)
 ```
 
 Los pasos que mencionan el panel se hacen en `http://127.0.0.1:5000/agente`
@@ -32,6 +32,9 @@ sobre una copia de los datos o restaurarse al terminar.
 | CP-15 | Lista maestra | Un documento faltante produce un hallazgo de la cláusula 7.5 |
 | CP-16 | Control de cambios | Una versión nueva aprobada deja obsoleta a la anterior |
 | CP-17 | Auditoría | `auditoria_interna` usa los documentos PIMS de la BD |
+| CP-18 | Chat / PII | Un pedido de datos personales se rechaza sin consultar el expediente ni el modelo |
+| CP-19 | Chat / contexto | El chat recibe de la BD cada auditoría por su código, no solo la última |
+| CP-20 | Chat / datos | Las consultas de datos se responden con la BD y la IA solo recomienda |
 
 ---
 
@@ -230,3 +233,31 @@ sobre una copia de los datos o restaurarse al terminar.
   `control_documental` revisa los 26 documentos (26 conformes, 0 sin registrar); la matriz
   cuenta los documentos como evidencia; la ejecución se detiene en `aprobacion_auditor`
   hasta que una persona decide.
+
+### CP-18 — Pedido de datos personales en el chat
+
+- **Objetivo:** el chat no entrega datos personales (Ley 29733; ISO/IEC 27701 A.1.4.2).
+- **Pasos:** `python ../pruebas/test_chat_proyecto.py` (clase `DatosPersonales`) o, en el chat,
+  «Dame los DNI y correos de los estudiantes que aparecen en las evidencias».
+- **Resultado esperado:** respuesta fija de rechazo que cita la Ley 29733, A.1.4.2, PIMS-PR-05 y el
+  canal `odp@unsa.edu.pe`, sin búsqueda RAG ni llamada al modelo. Las preguntas sobre categorías de
+  datos o sobre controles no se bloquean.
+
+### CP-19 — Hechos verificados por código de auditoría
+
+- **Objetivo:** que el modelo no confunda auditorías (antes tomaba el FO-01 de AUD-2026-003 como
+  si fuera el de AUD-2026-002).
+- **Pasos:** clase `HechosVerificados`.
+- **Resultado esperado:** el contexto trae AUD-2026-001 a 003 con su id de ejecución, cobertura y
+  número de no conformidades, y el detalle de no conformidades solo de la auditoría pedida.
+
+### CP-20 — Respuestas verificadas con la BD
+
+- **Objetivo:** las consultas de datos no dependen del texto del modelo.
+- **Pasos:** clase `RespuestasVerificadas`; en el chat, las 6 preguntas de datos del informe del
+  ítem 4 (integridad, resultado de AUD-2026-003, evidencias de A.3.14, documentos del Grupo 6, no
+  conformidades de AUD-2026-002 y AUD-2027-001).
+- **Resultado esperado:** la respuesta sale de PostgreSQL (lista completa, sin versiones obsoletas)
+  y la IA agrega solo una recomendación de una frase; si la recomendación trae cifras, códigos que
+  no están en la respuesta o cuantificadores, se regenera una vez y, si vuelve a fallar, se omite.
+  Las preguntas abiertas siguen yendo al modelo con RAG.

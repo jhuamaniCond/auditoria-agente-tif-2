@@ -8,5 +8,5 @@
 
 Todo junto: `powershell -ExecutionPolicy Bypass -File generar_docx.ps1` (con `-NuevasCapturas` vuelve a preguntar al agente).
 
-Las capturas son del 06-12-2026, modelo `qwen2.5:7b` local. Las valoraciones del ítem 4 se
+Las capturas son del 07-12-2026, modelo `qwen2.5:7b` local; el Excel de la BD y las exportaciones GESTITEL del zip son del mismo día. Las valoraciones del ítem 4 se
 contrastaron con la base `pims_auditoria`: si se renuevan las capturas, hay que revisarlas.

@@ -53,10 +53,22 @@ def quitar_hueco(img, deja=30):
     return nueva
 
 
-def dos_columnas(img):
-    ancho, alto = img.size
-    corte = fila_vacia(img, alto // 2)
-    a, b = img.crop((0, 0, ancho, corte)), img.crop((0, corte, ancho, alto))
+def trozos(img):
+    """Parte la captura en tramos de hasta ALTO_MAX cortando por filas sin texto."""
+    salida, y0 = [], 0
+    n = -(-img.height // ALTO_MAX)
+    paso = img.height / n
+    for i in range(1, n):
+        corte = fila_vacia(img, int(i * paso))
+        salida.append(img.crop((0, y0, img.width, corte)))
+        y0 = corte
+    salida.append(img.crop((0, y0, img.width, img.height)))
+    return salida
+
+
+def dos_columnas(a, b=None):
+    ancho = a.width
+    b = b or Image.new("RGB", (ancho, 10), "white")
     sep = 40
     lienzo = Image.new("RGB", (ancho * 2 + sep, max(a.height, b.height)), "white")
     lienzo.paste(a, (0, 0))
@@ -73,7 +85,14 @@ for png in sorted(ORIGEN.glob("*.png")):
     if png.stem.endswith("_chat"):
         img = quitar_hueco(img)
     if png.stem.endswith("_chat") and img.height > ALTO_MAX:
-        img = dos_columnas(img)
+        # cada figura lleva dos tramos; una respuesta muy larga ocupa varias figuras
+        partes = trozos(img)
+        for k in range(0, len(partes), 2):
+            fig = dos_columnas(*partes[k:k + 2])
+            nombre = png.name if k == 0 else "%s_%d.png" % (png.stem, k // 2 + 1)
+            fig.save(DESTINO / nombre, optimize=True)
+            print(nombre, fig.size)
+        continue
     elif png.stem.endswith("_chat"):
         d = ImageDraw.Draw(img)
         d.rectangle([0, 0, img.width - 1, img.height - 1], outline=(150, 150, 150), width=2)

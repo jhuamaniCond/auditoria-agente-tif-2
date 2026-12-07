@@ -122,7 +122,7 @@ h1{text-align:center;font-size:34px;font-weight:800;letter-spacing:.5px;color:#1
 <div class="capa t">
   <div class="tag"><b>6</b><div>Transversal: privacidad por diseño, seguridad y observabilidad</div></div>
   <div class="cont"><div class="trans">
-    <div class="box"><h3>Guardrails de privacidad</h3>El agente no reproduce PII de las evidencias; ignora instrucciones incrustadas en documentos; mínimo privilegio MCP (<span class="tec">decidir_pertinencia</span> no se expone: solo decide el humano); informe sale PRELIMINAR hasta la aprobación.</div>
+    <div class="box"><h3>Guardrails de privacidad</h3>El agente no reproduce PII de las evidencias; ignora instrucciones incrustadas en documentos; mínimo privilegio MCP (<span class="tec">decidir_pertinencia</span> no se expone: solo decide el humano); informe sale PRELIMINAR hasta la aprobación. Chat: pedido de datos personales → rechazo por regla fija (Ley 29733, A.1.4.2); consultas de datos → respuesta desde PostgreSQL, la IA solo recomienda.</div>
     <div class="box"><h3>Control de acceso</h3>Login con hash de contraseña y sesión firmada (<span class="tec">autenticacion.py</span>), cookie segura, Caddy HTTPS + HSTS; la app escucha solo en <span class="tec">127.0.0.1</span>; PostgreSQL, pgAdmin y Ollama no se exponen a Internet.</div>
     <div class="box g6"><span class="badge">GRUPO 6</span><h3>Observabilidad y trazabilidad</h3>Hash <span class="tec">SHA-256</span> por evidencia y <span class="tec">cadena_custodia</span> encadenada; <span class="tec">bitacora_mcp</span> con hash de la línea anterior; <span class="tec">decisiones_humanas</span>; KPI de cobertura e integridad en el panel; logs de Caddy.</div>
   </div></div>

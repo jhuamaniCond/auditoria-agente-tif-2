@@ -180,6 +180,16 @@ navegación por flujo de trabajo (Auditar, Evidencia, Trazabilidad, Sistema). No
   la genera (`POST /api/agente/chat`, NDJSON), se puede detener, muestra las fuentes consultadas
   y la conversación se recuerda en el navegador. Con `qwen2.5:7b` en CPU tarda alrededor de un
   minuto por respuesta.
+  Mejoras de la entrega final (`chat_proyecto.py`, pruebas CP-18 a CP-20):
+  - las consultas de datos (integridad, evidencias de un control, documentos del Grupo 6,
+    resultado o no conformidades de una auditoría y auditorías planificadas del programa
+    PIMS-PR-03) se responden con PostgreSQL y la IA agrega una recomendación de una frase,
+    que se descarta si cuantifica o cita códigos que no están en la respuesta;
+  - las demás preguntas van al modelo con un bloque de **hechos verificados** (cada auditoría
+    por su código, integridad, evidencias vigentes del control, extractos de los documentos
+    PIMS) y un tope de 900 tokens;
+  - un pedido de datos personales de titulares se rechaza sin consultar el expediente ni el
+    modelo (Ley 29733, A.1.4.2).
 - Movimiento: el sello de cobertura se estampa al cargar, la cadena de custodia se escanea al
   verificar, cae un sello al aprobar una auditoría y el tema cambia con un revelado circular.
   Todo se desactiva si el sistema pide reducir el movimiento.
@@ -235,7 +245,7 @@ versión en el script (PR-01, control de cambios); un archivo idéntico no se vu
 | `scripts/reiniciar_expediente.py` | Reinicio limpio del expediente (conserva documentos UNSA y AUD-2026-001) |
 | `scripts/corregir_tildes_catalogo.py` | Tildes en `requisitos` y `expedientes` (correr tras `cargar_catalogo.py`) |
 | `documentos-pims/registros/` | Registros llenos emitidos por el agente (PIMS-FO-01 de AUD-2026-002) |
-| `pruebas/` | 26 pruebas (`python -m unittest discover -s ../pruebas` desde `agente/`) y casos CP-01 a CP-17 |
+| `pruebas/` | 40 pruebas (`python -m unittest discover -s ../pruebas` desde `agente/`) y casos CP-01 a CP-20 |
 | `datos/` | Copia de trabajo del expediente (Entregable 2 queda intacto) |
 
 Notas: la base de datos es la misma que usa el Entregable 2, pero los archivos del expediente
